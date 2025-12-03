@@ -7,22 +7,24 @@ import java.util.List;
 /**
  * Manages all sticky notes.
  * Implements Singleton and Observable design patterns.
- * 
- * Representation Invariant (RI):
- * - notes list is never null
- * - observers list is never null
- * - all StickyNote objects in notes are non-null
- * 
- * Abstraction Function (AF):
- * - Represents a collection of StickyNotes that can be added, removed, updated,
- *   and searched, while notifying observers of changes.
- */
-public class NotesManager { //sigletone in private instance and private constractor and public getter
-	//subject in the observer by calling add remove notify
+ */ 
+
+public class NotesManager { 
     private static NotesManager instance;
 
     private final List<StickyNote> notes;
     private final List<NotesObserver> observers;
+    
+    /** 
+     * Representation Invariant (RI):
+     * - notes list is never null
+     * - observers list is never null
+     * - all StickyNote objects in notes are non-null
+     * 
+     * Abstraction Function (AF):
+     * - Represents a collection of StickyNotes that can be added, removed, updated,
+     *   and searched, while notifying observers of changes.
+     */
 
     private NotesManager() {
         notes = new ArrayList<>();
@@ -77,9 +79,9 @@ public class NotesManager { //sigletone in private instance and private constrac
     /** Updates a note */
     public void updateNote(StickyNote oldNote, StickyNote newNote) {
         int index = notes.indexOf(oldNote);
-        if (index != -1)//  اذا مالقت ال old note  ترجع -1 
+        if (index != -1)
         {
-            notes.set(index, newNote);// يحط مكان القديمة الجديدة لان مااقدر اغير الستيكي نوت immutable
+            notes.set(index, newNote);
             notifyObservers();
         }
         checkRep();
@@ -106,7 +108,7 @@ public class NotesManager { //sigletone in private instance and private constrac
 
     /** Helper method for recursive search */
     private List<StickyNote> searchRecursiveHelper(String keyword, int index) {
-        if (index >= notes.size()) return new ArrayList<>(); // base case   عشان ماتصير لووب للابد
+        if (index >= notes.size()) return new ArrayList<>(); // base case   
 
         List<StickyNote> rest = searchRecursiveHelper(keyword, index + 1);
         StickyNote current = notes.get(index);

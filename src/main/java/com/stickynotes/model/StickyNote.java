@@ -4,17 +4,19 @@ package com.stickynotes.model;
  * Represents a single sticky note.
  * Immutable: title and body cannot be changed after creation.
  *
- * Representation Invariant (RI):
- * - title and body are non-null
- *
- * Abstraction Function (AF):
- * - Represents a sticky note with a title and body content.
  */
-public final class StickyNote { //
+
+
+public final class StickyNote { 
 
     private final String title;
     private final String body; //final can not change after / no setter to change the value 
-
+   /** Representation Invariant (RI):
+    	 * - title and body are non-null
+    	 *
+    	 * Abstraction Function (AF):
+    	 * - Represents a sticky note with a title and body content.
+    	 */
     /**
      * Constructs a new StickyNote.
      * @param title The note's title; must be non-null

@@ -15,7 +15,7 @@ public class NotesController {
     public NotesController(NotesView view) {
         this.notesManager = NotesManager.getInstance();
         this.notesView = view;
-        notesManager.addObserver(notesView); //  تطبيق Observer pattern + ربط ال M AND V
+        notesManager.addObserver(notesView); 
     }
 
     /** Adds a new note */

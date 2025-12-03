@@ -12,8 +12,8 @@ import java.awt.*;
  * Implements NotesObserver to update the UI.
  */
 public class NotesView extends JPanel implements NotesObserver {
-    private final DefaultListModel<StickyNote> listModel; // تخزن البيانات الي في اللست 
-    private final JList<StickyNote> notesList; // تعرض النوتس للمستخدم
+    private final DefaultListModel<StickyNote> listModel;  
+    private final JList<StickyNote> notesList; 
     private final JButton addButton;
     private final JButton removeButton;// interaction
     private final JButton editButton;
