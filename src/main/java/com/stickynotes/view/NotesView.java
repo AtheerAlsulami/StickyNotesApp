@@ -12,10 +12,10 @@ import java.awt.*;
  * Implements NotesObserver to update the UI.
  */
 public class NotesView extends JPanel implements NotesObserver {
-    private final DefaultListModel<StickyNote> listModel;
-    private final JList<StickyNote> notesList;
+    private final DefaultListModel<StickyNote> listModel; // تخزن البيانات الي في اللست 
+    private final JList<StickyNote> notesList; // تعرض النوتس للمستخدم
     private final JButton addButton;
-    private final JButton removeButton;
+    private final JButton removeButton;// interaction
     private final JButton editButton;
 
     public NotesView() {
@@ -41,8 +41,9 @@ public class NotesView extends JPanel implements NotesObserver {
     @Override
     public void update() {
         listModel.clear();
-        for (StickyNote note : NotesManager.getInstance().getNotes()) {
-            listModel.addElement(note);
+        for (StickyNote note : NotesManager.getInstance().getNotes()) // get the current list from the model
+        {
+            listModel.addElement(note); // Takes each note from the Model and puts it into the View’s JList.
         }
     }
 

@@ -10,10 +10,10 @@ package com.stickynotes.model;
  * Abstraction Function (AF):
  * - Represents a sticky note with a title and body content.
  */
-public final class StickyNote {
+public final class StickyNote { //
 
     private final String title;
-    private final String body;
+    private final String body; //final can not change after / no setter to change the value 
 
     /**
      * Constructs a new StickyNote.
@@ -52,7 +52,7 @@ public final class StickyNote {
         if (this == obj) return true;
         if (!(obj instanceof StickyNote)) return false;
         StickyNote other = (StickyNote) obj;
-        return title.equals(other.title) && body.equals(other.body);
+        return title.equals(other.title) && body.equals(other.body); //مقارنة للمحتوى 
     }
 
     /** Hash code consistent with equals() */

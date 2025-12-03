@@ -9,13 +9,13 @@ import com.stickynotes.view.NotesView;
  * Connects View and Model.
  */
 public class NotesController {
-    private final NotesManager notesManager;
-    private final NotesView notesView;
+    private final NotesManager notesManager; // model
+    private final NotesView notesView; // view
 
     public NotesController(NotesView view) {
         this.notesManager = NotesManager.getInstance();
         this.notesView = view;
-        notesManager.addObserver(notesView); // Observer pattern
+        notesManager.addObserver(notesView); //  تطبيق Observer pattern + ربط ال M AND V
     }
 
     /** Adds a new note */

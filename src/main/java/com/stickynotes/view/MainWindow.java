@@ -15,7 +15,7 @@ public class MainWindow extends JFrame {
         setDefaultCloseOperation(EXIT_ON_CLOSE);
 
         NotesView view = new NotesView();
-        NotesController controller = new NotesController(view);
+        NotesController controller = new NotesController(view); //هذه هي الربطة بين View و Controller و Main Window
 
         add(view);
 
